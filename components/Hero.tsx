@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { BOOKING_URL, PRIMARY_CTA_LABEL } from "@/data/portfolioData";
 import { navigateToHash } from "@/lib/utils";
 
@@ -10,11 +11,26 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const [soundOn, setSoundOn] = useState(false);
+  const videoEl = useRef<HTMLVideoElement | null>(null);
 
-  const videoRef = (video: HTMLVideoElement | null) => {
+  const attachVideo = (video: HTMLVideoElement | null) => {
+    videoEl.current = video;
     if (!video) return;
-    video.muted = true;
+    video.muted = !soundOn;
     video.play().catch(() => {});
+  };
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    const video = videoEl.current;
+    if (!video) return;
+    video.muted = !next;
+    if (next) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
   };
 
   return (
@@ -98,13 +114,13 @@ export default function Hero() {
                   />
                 ) : (
                   <video
-                    ref={videoRef}
+                    ref={attachVideo}
                     src="/n8n/GHL - Speed to Lead.mp4"
                     poster="/n8n/GHL - Speed to Lead.png"
-                    aria-label="GoHighLevel speed-to-lead quiz to booking workflow demo"
+                    aria-label="GoHighLevel speed-to-lead quiz to booking workflow narrated demo"
                     autoPlay
                     loop
-                    muted
+                    muted={!soundOn}
                     playsInline
                     className="h-full w-full object-cover"
                   />
@@ -120,13 +136,44 @@ export default function Hero() {
                     First SMS sent in under 1 second via Conversation AI
                   </p>
                 </div>
-                <Link
-                  href="/automations/ghl-speed-to-lead"
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-ink"
-                >
-                  Case study
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </Link>
+
+                <div className="flex items-center gap-3">
+                  {!reduceMotion && (
+                    <button
+                      type="button"
+                      onClick={toggleSound}
+                      aria-label={
+                        soundOn ? "Mute narration" : "Listen to narration"
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-surface-2 px-3 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink"
+                    >
+                      {soundOn ? (
+                        <>
+                          <Volume2
+                            className="h-3.5 w-3.5 text-accent"
+                            strokeWidth={1.5}
+                          />
+                          Sound on
+                        </>
+                      ) : (
+                        <>
+                          <VolumeX
+                            className="h-3.5 w-3.5 text-ink-muted"
+                            strokeWidth={1.5}
+                          />
+                          Listen
+                        </>
+                      )}
+                    </button>
+                  )}
+                  <Link
+                    href="/automations/ghl-speed-to-lead"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-ink"
+                  >
+                    Case study
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

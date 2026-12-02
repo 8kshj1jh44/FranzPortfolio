@@ -6,7 +6,13 @@ import { Mail } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/portfolioData";
 import { cn } from "@/lib/utils";
 
-export type SocialKey = "github" | "linkedin" | "upwork" | "facebook" | "email";
+export type SocialKey =
+  | "github"
+  | "linkedin"
+  | "upwork"
+  | "onlinejobs"
+  | "facebook"
+  | "email";
 
 export interface SocialItem {
   key: SocialKey;
@@ -24,6 +30,12 @@ export const SOCIAL_ITEMS: SocialItem[] = [
     external: true,
   },
   { key: "upwork", label: "Upwork", href: SOCIAL_LINKS.upwork, external: true },
+  {
+    key: "onlinejobs",
+    label: "OnlineJobs.ph",
+    href: SOCIAL_LINKS.onlinejobs,
+    external: true,
+  },
   {
     key: "facebook",
     label: "Facebook",
@@ -48,19 +60,36 @@ export function SocialGlyph({
     case "facebook":
       return (
         <span
-          className={cn("font-mono text-xs font-bold tracking-tight", className)}
+          className={cn(
+            "inline-flex items-center justify-center font-mono text-xs font-bold tracking-tight",
+            className
+          )}
         >
           f
         </span>
       );
     case "email":
-      return <Mail className={className} />;
+      return <Mail className={className} strokeWidth={1.5} />;
     case "upwork":
       return (
         <span
-          className={cn("font-mono text-xs font-bold tracking-tight", className)}
+          className={cn(
+            "inline-flex items-center justify-center font-mono text-xs font-bold tracking-tight",
+            className
+          )}
         >
           Up
+        </span>
+      );
+    case "onlinejobs":
+      return (
+        <span
+          className={cn(
+            "inline-flex items-center justify-center font-mono text-[10px] font-bold tracking-tight",
+            className
+          )}
+        >
+          OLJ
         </span>
       );
   }

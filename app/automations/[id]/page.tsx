@@ -219,7 +219,6 @@ export default function AutomationDetailPage({ params }: Props) {
                     src={automation.video}
                     poster={automation.screenshot}
                     controls
-                    muted
                     playsInline
                     className="aspect-[16/9] w-full object-cover"
                   />

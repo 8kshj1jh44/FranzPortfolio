@@ -44,6 +44,7 @@ export function GET() {
     `- Book a free 20-minute discovery call: ${BOOKING_URL}`,
     `- Email: ${SOCIAL_LINKS.email.replace("mailto:", "")}`,
     `- Upwork: ${SOCIAL_LINKS.upwork}`,
+    `- OnlineJobs.ph: ${SOCIAL_LINKS.onlinejobs}`,
     `- LinkedIn: ${SOCIAL_LINKS.linkedin}`,
     `- GitHub: ${SOCIAL_LINKS.github}`,
     "",

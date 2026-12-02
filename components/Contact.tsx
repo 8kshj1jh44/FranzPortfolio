@@ -110,13 +110,31 @@ export default function Contact() {
                 href={SOCIAL_LINKS.upwork}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 text-sm text-ink-secondary transition-colors hover:text-ink"
+                className="group flex items-center gap-3 text-sm text-ink-secondary transition-colors hover:text-ink"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-surface font-mono text-xs font-semibold text-accent">
                   Up
                 </span>
                 <span className="underline decoration-white/20 underline-offset-4 transition-colors group-hover:decoration-accent">
                   Hire directly on Upwork
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.5}
+                />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.onlinejobs}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 text-sm text-ink-secondary transition-colors hover:text-ink"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-surface font-mono text-[11px] font-semibold text-accent">
+                  OLJ
+                </span>
+                <span className="underline decoration-white/20 underline-offset-4 transition-colors group-hover:decoration-accent">
+                  Hire directly on OnlineJobs.ph
                 </span>
                 <ArrowUpRight
                   className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -294,6 +294,7 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/8kshj1jh44",
   linkedin: "https://www.linkedin.com/in/franz-lyster-tagalogon-2b7283217/",
   upwork: "https://www.upwork.com/freelancers/~01b4e057e37d32e9fd",
+  onlinejobs: "https://v2.onlinejobs.ph/jobseekers/info/1556853",
   facebook: "https://www.facebook.com/tagalogonXD/",
   email: "mailto:franzlyster@gmail.com",
 };
@@ -433,7 +434,7 @@ export const FAQS: Faq[] = [
   {
     question: "Do you work with international clients and agencies?",
     answer:
-      "Yes. I work remotely with agencies, clinics, founders, and local service businesses worldwide, both directly and through Upwork.",
+      "Yes. I work remotely with agencies, clinics, founders, and local service businesses worldwide, both directly and through Upwork or OnlineJobs.ph.",
   },
 ];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
@@ -15,10 +15,13 @@ import {
   Download,
   FileText,
   Mail,
+  Pause,
   Play,
   Sparkles,
   Table,
   TrendingUp,
+  Volume2,
+  VolumeX,
   Webhook,
   Workflow,
   Zap,
@@ -62,7 +65,10 @@ function FlowDiagram({ nodes }: { nodes: string[] }) {
               {label}
             </span>
             {i < nodes.length - 1 && (
-              <span className="mx-1.5 text-xs text-ink-muted" aria-hidden="true">
+              <span
+                className="mx-1.5 text-xs text-ink-muted"
+                aria-hidden="true"
+              >
                 -&gt;
               </span>
             )}
@@ -76,16 +82,37 @@ function FlowDiagram({ nodes }: { nodes: string[] }) {
 function WorkflowCard({ automation }: { automation: AutomationWorkflow }) {
   const [payloadOpen, setPayloadOpen] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [hoverPlaying, setHoverPlaying] = useState(false);
+  const [audioMode, setAudioMode] = useState(false);
+  const videoEl = useRef<HTMLVideoElement | null>(null);
   const reduceMotion = useReducedMotion();
 
   const canPlayVideo = !!automation.video && !videoFailed;
-  const playPreview = playing && !reduceMotion && canPlayVideo;
+  const showVideo = (audioMode || (hoverPlaying && !reduceMotion)) && canPlayVideo;
 
-  const videoRef = (video: HTMLVideoElement | null) => {
+  const attachVideo = (video: HTMLVideoElement | null) => {
+    videoEl.current = video;
     if (!video) return;
-    video.muted = true;
+    video.muted = !audioMode;
     video.play().catch(() => {});
+  };
+
+  const toggleNarratedPlay = () => {
+    if (!canPlayVideo) return;
+    if (audioMode) {
+      setAudioMode(false);
+      setHoverPlaying(false);
+      return;
+    }
+    setAudioMode(true);
+    setHoverPlaying(true);
+    requestAnimationFrame(() => {
+      const video = videoEl.current;
+      if (!video) return;
+      video.muted = false;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
   };
 
   return (
@@ -96,25 +123,34 @@ function WorkflowCard({ automation }: { automation: AutomationWorkflow }) {
       exit={reduceMotion ? undefined : { opacity: 0, y: 12 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="bezel-shell flex h-full flex-col"
-      onMouseEnter={() => setPlaying(true)}
-      onMouseLeave={() => setPlaying(false)}
+      onMouseEnter={() => setHoverPlaying(true)}
+      onMouseLeave={() => {
+        if (!audioMode) setHoverPlaying(false);
+      }}
     >
       <div className="bezel-core flex flex-1 flex-col overflow-hidden">
         {automation.screenshot && (
           <div className="border-b border-white/[0.06]">
             <div
               className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden bg-[#06070a]"
-              onClick={() => setPlaying((v) => !v)}
+              onClick={toggleNarratedPlay}
             >
-              {playPreview ? (
+              {showVideo ? (
                 <video
-                  ref={videoRef}
+                  ref={attachVideo}
                   src={automation.video}
-                  aria-label={`${automation.title} demo video`}
+                  aria-label={`${automation.title} narrated demo`}
                   autoPlay
-                  loop
-                  muted
+                  loop={!audioMode}
+                  muted={!audioMode}
+                  controls={audioMode}
                   playsInline
+                  onEnded={() => {
+                    if (audioMode) {
+                      setAudioMode(false);
+                      setHoverPlaying(false);
+                    }
+                  }}
                   onError={() => setVideoFailed(true)}
                   className="h-full w-full object-cover object-top"
                 />
@@ -130,19 +166,46 @@ function WorkflowCard({ automation }: { automation: AutomationWorkflow }) {
             </div>
 
             {canPlayVideo && (
-              <div className="flex items-center justify-between bg-surface-2/60 px-4 py-2 text-xs text-ink-muted">
+              <div className="flex items-center justify-between gap-2 bg-surface-2/60 px-4 py-2 text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <Play className="h-3 w-3 text-accent" strokeWidth={1.75} />
-                  {playPreview
-                    ? "Playing interactive demo"
-                    : "Hover or tap preview to play demo"}
+                  {audioMode ? (
+                    <Volume2
+                      className="h-3.5 w-3.5 text-accent"
+                      strokeWidth={1.75}
+                    />
+                  ) : showVideo ? (
+                    <VolumeX
+                      className="h-3.5 w-3.5 text-ink-muted"
+                      strokeWidth={1.75}
+                    />
+                  ) : (
+                    <Play
+                      className="h-3 w-3 text-accent"
+                      strokeWidth={1.75}
+                    />
+                  )}
+                  {audioMode
+                    ? "Playing narrated ad with sound"
+                    : showVideo
+                      ? "Muted preview (tap for narration)"
+                      : "Narrated demo ready"}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setPlaying((v) => !v)}
-                  className="font-medium text-ink-secondary transition-colors hover:text-ink"
+                  onClick={toggleNarratedPlay}
+                  className="inline-flex items-center gap-1 font-medium text-ink transition-colors hover:text-accent"
                 >
-                  {playPreview ? "Pause" : "Play"}
+                  {audioMode ? (
+                    <>
+                      <Pause className="h-3 w-3" strokeWidth={1.75} />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="h-3 w-3 text-accent" strokeWidth={1.75} />
+                      Play with sound
+                    </>
+                  )}
                 </button>
               </div>
             )}
@@ -241,7 +304,10 @@ function WorkflowCard({ automation }: { automation: AutomationWorkflow }) {
                     download
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink"
                   >
-                    <Download className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
+                    <Download
+                      className="h-3.5 w-3.5 text-accent"
+                      strokeWidth={1.5}
+                    />
                     JSON
                   </a>
                 )}

@@ -42,7 +42,7 @@ export default function Footer() {
             rights reserved.
           </p>
           <p className="text-ink-muted">
-            Remote worldwide. Available direct or on Upwork.
+            Remote worldwide. Available direct, on Upwork, or on OnlineJobs.ph.
           </p>
         </div>
       </div>
