@@ -6,7 +6,8 @@ const SITE_URL =
 const DISALLOW = ["/analytics", "/api"];
 
 // AI search and assistant crawlers, explicitly welcomed so the site can be
-// cited in ChatGPT, Claude, Perplexity, Gemini, Copilot, and Apple answers.
+// indexed and cited in ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI,
+// DuckAssist, and Apple Intelligence answers.
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",
@@ -19,6 +20,10 @@ const AI_CRAWLERS = [
   "Google-Extended",
   "Applebot-Extended",
   "Bingbot",
+  "DuckAssistBot",
+  "Meta-ExternalAgent",
+  "Amazonbot",
+  "mistralai-user",
   "CCBot",
 ];
 

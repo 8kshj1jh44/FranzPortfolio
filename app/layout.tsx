@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import VisitTracker from "@/components/VisitTracker";
-import { FAQS, SERVICES, SOCIAL_LINKS } from "@/data/portfolioData";
+import {
+  AUTOMATION_WORKFLOWS,
+  BOOKING_URL,
+  SERVICES,
+  SOCIAL_LINKS,
+  TESTIMONIALS,
+  WEB_PROJECTS,
+} from "@/data/portfolioData";
 import { RESUME_DATA } from "@/data/resumeData";
 import "./globals.css";
 
@@ -21,44 +28,56 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://franz-portfolio-psi.vercel.app";
 
 const TITLE =
-  "Franz Lyster — GHL Automation Specialist & Full-Stack Web Developer";
+  "Franz Lyster - GHL Automation Specialist & Full-Stack Web Developer";
 const DESCRIPTION =
-  "Portfolio of Franz Lyster Tagalogon: GoHighLevel (GHL) automation — speed-to-lead, appointment confirmations, reactivation — plus n8n AI pipelines and full-stack Next.js & WordPress development.";
+  "Hire Franz Lyster Tagalogon for GoHighLevel (GHL) speed-to-lead and consultation automation, Python and n8n AI pipelines, and conversion-focused Next.js and WordPress development.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s · Franz Lyster",
+    template: "%s | Franz Lyster",
   },
   description: DESCRIPTION,
   keywords: [
-    "full-stack developer",
-    "n8n",
-    "automation",
-    "webhooks",
-    "AI",
-    "Next.js",
-    "freelance",
-    "portfolio",
-    "freelance web developer",
-    "n8n developer",
-    "n8n expert",
-    "AI chatbot developer",
-    "workflow automation",
-    "Next.js developer",
-    "WordPress developer",
-    "WordPress expert",
-    "PHP",
-    "AI automation",
-    "GoHighLevel",
-    "GHL automation specialist",
+    "GoHighLevel automation specialist",
     "GHL expert",
-    "speed-to-lead",
+    "GoHighLevel speed-to-lead",
+    "GHL Conversation AI",
+    "GHL no-show automation",
+    "n8n automation engineer",
+    "n8n AI chatbot developer",
+    "Python engineer",
+    "Python automation developer",
+    "Python API integrations",
+    "AI workflow automation",
+    "full-stack web developer",
+    "Next.js developer",
+    "WordPress custom theme developer",
+    "WordPress plugin developer",
+    "freelance web developer",
+    "freelance GHL specialist",
+    "med spa automation",
+    "dental clinic booking chatbot",
+    "agency automation retainer",
+    "CRM automation",
+    "webhooks",
+    "TypeScript",
+    "PHP",
   ],
-  authors: [{ name: "Franz Lyster Tagalogon", url: `${SITE_URL}` }],
+  authors: [{ name: "Franz Lyster Tagalogon", url: SITE_URL }],
   creator: "Franz Lyster Tagalogon",
-  alternates: { canonical: "/" },
+  publisher: "Franz Lyster Tagalogon",
+  category: "technology",
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: "LLMs.txt Portfolio Summary" },
+        { url: "/llms-full.txt", title: "LLMs.txt Complete Reference" },
+      ],
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -75,6 +94,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   verification: {
     google: "BkiaObjE9k4RPifMjXffR-v-eDwXZ_HF3kBYdgMF2fo",
@@ -95,7 +121,8 @@ const jsonLd = {
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image`,
       email: "mailto:franzlyster@gmail.com",
-      jobTitle: "GoHighLevel (GHL) Automation Specialist & Full-Stack Web Developer",
+      jobTitle:
+        "GoHighLevel (GHL) Automation Specialist & Full-Stack Web Developer",
       description: RESUME_DATA.summary,
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -111,51 +138,78 @@ const jsonLd = {
       ),
       knowsAbout: [
         "GoHighLevel (GHL)",
-        "GHL Workflows",
-        "Speed-to-Lead Automation",
+        "GHL Workflows & Pipelines",
+        "Speed-to-Lead SMS Automation",
+        "GHL Conversation AI",
+        "Appointment Confirmation & No-Show Prevention",
+        "Lead Reactivation Automation",
+        "n8n Workflow Automation",
+        "Python Engineering",
+        "Python Automation & Data Pipelines",
+        "AI Chatbots & Virtual Receptionists",
+        "AI Inbox Triage",
+        "Client Onboarding Automation",
         "Full-Stack Web Development",
-        "WordPress",
-        "PHP",
         "Next.js",
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "E-Commerce Development",
-        "n8n Automation",
-        "AI Automation",
-        "Appointment Confirmation Automation",
-        "Lead Reactivation",
-        "Workflow Automation",
-        "AI Chatbots",
-        "AI Agents",
-        "Webhooks",
-        "REST APIs",
+        "WordPress Custom Themes & Plugins",
+        "PHP",
+        "E-Commerce Storefronts",
+        "Technical SEO & AI Search Optimization",
+        "Webhooks & REST APIs",
         "Appwrite",
         "Supabase",
-        "CRM Automation",
       ],
     },
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#service`,
-      name: "Franz Lyster — GHL Automation & Full-Stack Web Development",
+      name: "Franz Lyster - GoHighLevel Automation & Full-Stack Web Development",
       url: SITE_URL,
+      image: `${SITE_URL}/opengraph-image`,
       description: DESCRIPTION,
       founder: { "@id": `${SITE_URL}/#person` },
       areaServed: "Worldwide",
       availableLanguage: "English",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: "franzlyster@gmail.com",
+        url: BOOKING_URL,
+        availableLanguage: "English",
+      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Services",
+        name: "Automation & Web Development Services",
         itemListElement: SERVICES.map((service) => ({
           "@type": "Offer",
+          url: BOOKING_URL,
           itemOffered: {
             "@type": "Service",
             name: service.title,
+            serviceType: service.tagline,
             description: service.description,
+            audience: {
+              "@type": "Audience",
+              audienceType: service.idealFor,
+            },
+            provider: { "@id": `${SITE_URL}/#person` },
+            areaServed: "Worldwide",
           },
         })),
       },
+      review: TESTIMONIALS.map((t) => ({
+        "@type": "Review",
+        author: {
+          "@type": "Person",
+          name: t.name,
+          jobTitle: t.role,
+        },
+        reviewBody: t.quote,
+        itemReviewed: { "@id": `${SITE_URL}/#service` },
+      })),
     },
     {
       "@type": "WebSite",
@@ -166,20 +220,26 @@ const jsonLd = {
       publisher: { "@id": `${SITE_URL}/#person` },
       inLanguage: "en",
     },
-  ],
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#portfolio`,
+      name: "Selected Automation Workflows & Web Projects",
+      itemListElement: [
+        ...AUTOMATION_WORKFLOWS.map((a, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: a.title,
+          url: `${SITE_URL}/automations/${a.id}`,
+        })),
+        ...WEB_PROJECTS.map((p, idx) => ({
+          "@type": "ListItem",
+          position: AUTOMATION_WORKFLOWS.length + idx + 1,
+          name: p.title,
+          url: `${SITE_URL}/projects/${p.id}`,
+        })),
+      ],
     },
-  })),
+  ],
 };
 
 export default function RootLayout({
@@ -188,8 +248,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLMs.txt Portfolio Summary"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms-full.txt"
+          title="LLMs.txt Complete Reference"
+        />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-QTY3RTVPK1"
@@ -208,15 +280,11 @@ gtag('config', 'G-QTY3RTVPK1');`,
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-background text-ink antialiased`}
       >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         {children}
         <VisitTracker />

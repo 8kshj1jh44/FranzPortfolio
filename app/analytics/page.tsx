@@ -58,7 +58,7 @@ export default function AnalyticsPage() {
     <main className="min-h-screen bg-background px-5 py-16 sm:px-8">
       <div className="mx-auto max-w-3xl">
         <div className="mb-10 flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-coral/10 text-coral">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
             <BarChart3 className="h-5 w-5" />
           </span>
           <div>
@@ -66,7 +66,7 @@ export default function AnalyticsPage() {
               Analytics
             </h1>
             <p className="font-mono text-xs text-ink-muted">
-              /analytics — private
+              /analytics (private)
             </p>
           </div>
         </div>
@@ -93,19 +93,19 @@ export default function AnalyticsPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-surface-2 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-coral/40"
-                placeholder="••••••••"
+                className="w-full rounded-lg border border-white/10 bg-surface-2 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-accent/60"
+                placeholder="Enter password"
               />
               <button
                 type="submit"
                 disabled={loading || !password}
-                className="shrink-0 rounded-lg bg-coral px-5 py-2.5 text-sm font-semibold text-background transition-opacity disabled:opacity-50"
+                className="shrink-0 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-background transition-opacity disabled:opacity-50"
               >
-                {loading ? "Loading…" : "Unlock"}
+                {loading ? "Loading..." : "Unlock"}
               </button>
             </div>
             {error && (
-              <p className="mt-4 flex items-center gap-2 text-sm text-coral">
+              <p className="mt-4 flex items-center gap-2 text-sm text-red-400">
                 <AlertCircle className="h-4 w-4" />
                 {error}
               </p>
@@ -127,7 +127,7 @@ export default function AnalyticsPage() {
               </div>
               <div className="rounded-card border border-white/[0.08] bg-surface p-6">
                 <div className="mb-2 flex items-center gap-2 text-sm text-ink-secondary">
-                  <BarChart3 className="h-4 w-4 text-coral" />
+                  <BarChart3 className="h-4 w-4 text-accent" />
                   Paths tracked
                 </div>
                 <p className="text-4xl font-semibold tracking-tight text-ink">
@@ -152,7 +152,7 @@ export default function AnalyticsPage() {
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-surface-2">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-accent to-coral"
+                          className="h-full rounded-full bg-accent"
                           style={{
                             width: `${maxCount ? Math.round((b.count / maxCount) * 100) : 0}%`,
                           }}

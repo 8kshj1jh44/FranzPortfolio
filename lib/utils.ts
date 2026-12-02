@@ -5,19 +5,23 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
+const WORK_TAB_HASHES = new Set(["#projects", "#automations", "#experience"]);
+
 export function scrollToHash(hash: string) {
   if (typeof window === "undefined") return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
 
   const id = hash.replace(/^#/, "");
-  const target = id ? document.getElementById(id) : null;
+  const target = WORK_TAB_HASHES.has(hash)
+    ? document.getElementById("work")
+    : id
+      ? document.getElementById(id)
+      : null;
 
-  // Tab sections (#projects/#automations/#experience) live inside #work
-  const el = target ?? document.getElementById("work");
-  if (!el) return;
+  if (!target) return;
 
-  const top = el.getBoundingClientRect().top + window.scrollY;
+  const top = target.getBoundingClientRect().top + window.scrollY;
   window.scrollTo({ top, behavior });
 }
 

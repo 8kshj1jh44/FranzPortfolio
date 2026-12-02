@@ -1,111 +1,135 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Workflow } from "lucide-react";
-import BlurText from "@/components/BlurText";
-import { SOCIAL_ITEMS, SocialGlyph, isExternal } from "@/components/socials";
+import { ArrowUpRight } from "lucide-react";
+import { BOOKING_URL, PRIMARY_CTA_LABEL } from "@/data/portfolioData";
 import { navigateToHash } from "@/lib/utils";
 
-const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-});
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
 
-  const handleNavigate = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    hash: string
-  ) => {
-    e.preventDefault();
-    navigateToHash(hash);
+  const videoRef = (video: HTMLVideoElement | null) => {
+    if (!video) return;
+    video.muted = true;
+    video.play().catch(() => {});
   };
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden"
+      className="relative flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden"
     >
-      <div className="pointer-events-none absolute inset-0 dot-grid opacity-60" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-[420px] w-[520px] translate-x-1/3 translate-y-1/3 rounded-full bg-coral/10 blur-[120px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 h-[480px] w-[620px] rounded-full bg-accent/[0.08] blur-[140px]"
+      />
 
-      <div className="relative mx-auto w-full max-w-4xl px-5 pt-24 pb-20 text-center sm:px-8">
-        <h1 className="mx-auto block max-w-4xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-          <BlurText
-            text="GHL Automation Specialist & Full-Stack Web Developer"
-            delay={0.05}
-            direction="top"
-          />
-        </h1>
-
-        <motion.p
-          {...fade(0.7)}
-          className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-ink-secondary sm:text-lg"
-        >
-          GoHighLevel workflows that capture, qualify, and book leads on
-          autopilot — plus n8n AI pipelines and Next.js & WordPress builds.
-        </motion.p>
-
-        <motion.div
-          {...fade(0.85)}
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
-          <a
-            href="https://cal.com/franzlysert/callwfranz"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-medium text-white transition-all hover:bg-accent/90 active:scale-[0.98] sm:w-auto"
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 pt-16 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
+        <div className="lg:col-span-6">
+          <motion.h1
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]"
           >
-            Book a Free Discovery Call
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href="#projects"
-            onClick={(e) => handleNavigate(e, "#projects")}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-surface px-6 py-3.5 text-sm font-medium text-ink transition-all hover:border-coral/40 hover:bg-surface-2 active:scale-[0.98] sm:w-auto"
-          >
-            View Web Projects
-          </a>
-          <a
-            href="#automations"
-            onClick={(e) => handleNavigate(e, "#automations")}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-surface px-6 py-3.5 text-sm font-medium text-ink transition-all hover:border-coral/40 hover:bg-surface-2 active:scale-[0.98] sm:w-auto"
-          >
-            <Workflow className="h-4 w-4 text-coral" />
-            Explore Automations
-          </a>
-        </motion.div>
+            GHL Automations &amp; Full-Stack Web Builds That Convert
+          </motion.h1>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 flex items-center justify-center gap-3"
-        >
-          {SOCIAL_ITEMS.filter((s) =>
-            ["github", "linkedin", "upwork", "facebook"].includes(s.key)
-          ).map((social) => (
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
+            className="mt-6 max-w-[46ch] text-pretty text-base leading-relaxed text-ink-secondary sm:text-lg"
+          >
+            GoHighLevel speed-to-lead workflows, Python and n8n AI automations,
+            and fast Next.js and WordPress sites for agencies and service
+            businesses.
+          </motion.p>
+
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
+            className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
+          >
             <a
-              key={social.key}
-              href={social.href}
-              {...(isExternal(social.href)
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              aria-label={social.label}
-              className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-surface text-ink-secondary transition-all duration-200 hover:border-accent/50 hover:text-accent hover:shadow-accent-glow active:scale-95"
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-primary group w-full sm:w-auto"
             >
-              <SocialGlyph kind={social.key} />
-              <span
-                className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-surface px-2.5 py-1 text-[11px] text-ink opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                role="tooltip"
-              >
-                {social.label}
+              <span>{PRIMARY_CTA_LABEL}</span>
+              <span className="cta-primary-icon" aria-hidden="true">
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               </span>
             </a>
-          ))}
+
+            <a
+              href="#automations"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToHash("#automations");
+              }}
+              className="cta-secondary w-full sm:w-auto"
+            >
+              Explore automations
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.14, ease: EASE }}
+          className="lg:col-span-6"
+        >
+          <div className="bezel-shell">
+            <div className="bezel-core overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#06070a]">
+                {reduceMotion ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src="/n8n/GHL - Speed to Lead.png"
+                    alt="GoHighLevel speed-to-lead quiz-to-booking workflow"
+                    className="h-full w-full object-cover object-top brightness-90"
+                  />
+                ) : (
+                  <video
+                    ref={videoRef}
+                    src="/n8n/GHL - Speed to Lead.mp4"
+                    poster="/n8n/GHL - Speed to Lead.png"
+                    aria-label="GoHighLevel speed-to-lead quiz to booking workflow demo"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-3.5 sm:px-5">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-ink">
+                    GHL Speed-to-Lead: Quiz to Booking
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-muted">
+                    First SMS sent in under 1 second via Conversation AI
+                  </p>
+                </div>
+                <Link
+                  href="/automations/ghl-speed-to-lead"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-ink"
+                >
+                  Case study
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </Link>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>
