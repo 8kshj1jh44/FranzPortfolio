@@ -21,6 +21,8 @@ const AI_CRAWLERS = [
   "Applebot-Extended",
   "Bingbot",
   "DuckAssistBot",
+  "meta-webindexer",
+  "meta-externalfetcher",
   "Meta-ExternalAgent",
   "Amazonbot",
   "mistralai-user",
