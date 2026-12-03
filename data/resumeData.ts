@@ -18,9 +18,9 @@ export interface CertificationItem {
 export const RESUME_DATA = {
   name: "Franz Lyster L. Tagalogon",
   shortName: "Franz Lyster",
-  title: "GHL Automation Specialist & Full-Stack Web Developer",
+  title: "Python Engineer, Software Developer & GHL Automation Specialist",
   summary:
-    "GoHighLevel (GHL) Automation Specialist, Python Engineer, and Full-Stack Web Developer building speed-to-lead, appointment confirmation, and lead reactivation systems in GHL, AI pipelines in n8n and Python, and fast Next.js and WordPress websites.",
+    "Python Engineer and Software Developer building custom Python APIs, automation scripts, and integrations, GoHighLevel speed-to-lead and consultation workflows, n8n AI agents, and fast Next.js and WordPress websites.",
   education: {
     degree: "Bachelor of Science in Computer Engineering",
     school: "Jose Rizal Memorial State University - Main Campus",

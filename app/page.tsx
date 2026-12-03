@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import StatsBar from "@/components/StatsBar";
 import Services from "@/components/Services";
-import ServicesAd from "@/components/ServicesAd";
 import WorkTabs from "@/components/WorkTabs";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
@@ -59,7 +58,6 @@ export default function Home() {
         <Hero />
         <StatsBar />
         <Services />
-        <ServicesAd />
         <WorkTabs />
         <Process />
         <Testimonials />

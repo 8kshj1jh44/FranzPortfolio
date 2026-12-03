@@ -65,9 +65,9 @@ export function buildSocialImage() {
               letterSpacing: -2,
             }}
           >
-            GHL Automations &amp; Full-Stack
+            Python Engineer &amp; Software
             <br />
-            Web Builds That Convert
+            Developer for GHL &amp; the Web
           </div>
           <div
             style={{
@@ -77,8 +77,8 @@ export function buildSocialImage() {
               lineHeight: 1.4,
             }}
           >
-            GoHighLevel speed-to-lead workflows, n8n AI agents, and fast
-            Next.js and WordPress sites for agencies and service businesses.
+            Custom Python APIs, GoHighLevel speed-to-lead workflows, n8n AI
+            agents, and fast Next.js and WordPress builds.
           </div>
         </div>
 

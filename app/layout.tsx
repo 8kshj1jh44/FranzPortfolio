@@ -28,9 +28,9 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://franz-portfolio-psi.vercel.app";
 
 const TITLE =
-  "Franz Lyster - GHL Automation Specialist & Full-Stack Web Developer";
+  "Franz Lyster - Python Engineer, Software Developer & GHL Automation Specialist";
 const DESCRIPTION =
-  "Hire Franz Lyster Tagalogon for GoHighLevel (GHL) speed-to-lead and consultation automation, Python and n8n AI pipelines, and conversion-focused Next.js and WordPress development.";
+  "Hire Franz Lyster Tagalogon, a Python engineer and software developer for custom APIs and automation scripts, GoHighLevel (GHL) speed-to-lead and consultation workflows, n8n AI agents, and conversion-focused Next.js and WordPress development.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,6 +40,13 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   keywords: [
+    "Python engineer",
+    "Python developer",
+    "freelance Python engineer",
+    "software developer",
+    "custom software development",
+    "Python API development",
+    "Python automation scripts",
     "GoHighLevel automation specialist",
     "GHL expert",
     "GoHighLevel speed-to-lead",
@@ -47,16 +54,12 @@ export const metadata: Metadata = {
     "GHL no-show automation",
     "n8n automation engineer",
     "n8n AI chatbot developer",
-    "Python engineer",
-    "Python automation developer",
-    "Python API integrations",
     "AI workflow automation",
     "full-stack web developer",
     "Next.js developer",
     "WordPress custom theme developer",
     "WordPress plugin developer",
     "freelance web developer",
-    "freelance GHL specialist",
     "med spa automation",
     "dental clinic booking chatbot",
     "agency automation retainer",
@@ -122,7 +125,7 @@ const jsonLd = {
       image: `${SITE_URL}/opengraph-image`,
       email: "mailto:franzlyster@gmail.com",
       jobTitle:
-        "GoHighLevel (GHL) Automation Specialist & Full-Stack Web Developer",
+        "Python Engineer, Software Developer & GoHighLevel (GHL) Automation Specialist",
       description: RESUME_DATA.summary,
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -137,6 +140,10 @@ const jsonLd = {
         link.startsWith("https://"),
       ),
       knowsAbout: [
+        "Python Engineering",
+        "Software Development",
+        "Custom API & Webhook Development",
+        "Python Automation & Data Pipelines",
         "GoHighLevel (GHL)",
         "GHL Workflows & Pipelines",
         "Speed-to-Lead SMS Automation",
@@ -144,8 +151,6 @@ const jsonLd = {
         "Appointment Confirmation & No-Show Prevention",
         "Lead Reactivation Automation",
         "n8n Workflow Automation",
-        "Python Engineering",
-        "Python Automation & Data Pipelines",
         "AI Chatbots & Virtual Receptionists",
         "AI Inbox Triage",
         "Client Onboarding Automation",
@@ -158,7 +163,7 @@ const jsonLd = {
         "PHP",
         "E-Commerce Storefronts",
         "Technical SEO & AI Search Optimization",
-        "Webhooks & REST APIs",
+        "REST APIs",
         "Appwrite",
         "Supabase",
       ],
@@ -166,7 +171,7 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#service`,
-      name: "Franz Lyster - GoHighLevel Automation & Full-Stack Web Development",
+      name: "Franz Lyster - Python Engineering, Software Development & GoHighLevel Automation",
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image`,
       description: DESCRIPTION,

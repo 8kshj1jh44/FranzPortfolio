@@ -14,7 +14,8 @@ export default function Footer() {
                 Franz Lyster L. Tagalogon
               </p>
               <p className="text-ink-muted">
-                GHL Automation Specialist &amp; Full-Stack Web Developer
+                Python Engineer · Software Developer · GHL Automation
+                Specialist
               </p>
             </div>
           </div>

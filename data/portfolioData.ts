@@ -311,8 +311,9 @@ export interface Service {
 export const PROJECT_TYPES = [
   "GHL Automation",
   "n8n / AI Workflow",
+  "Custom Python Software",
   "Web App (Next.js / WordPress)",
-  "Full Stack Retainer",
+  "Software Development Retainer",
 ] as const;
 
 export const SERVICES: Service[] = [
@@ -332,13 +333,14 @@ export const SERVICES: Service[] = [
   },
   {
     id: "web",
-    title: "Next.js & WordPress Development",
+    title: "Software & Web Development",
     tagline: "Conversion-focused builds",
     idealFor: "Founders, storefronts, and local service businesses",
     description:
-      "Fast, mobile-first websites and e-commerce storefronts engineered for clean Core Web Vitals, technical SEO, and measurable lead capture in Next.js or custom WordPress.",
+      "Custom software, fast mobile-first websites, and e-commerce storefronts engineered for clean Core Web Vitals, technical SEO, and measurable lead capture in Next.js, Python-backed services, or custom WordPress.",
     deliverables: [
       "Custom Next.js and React web apps",
+      "Python APIs, scripts, and backend integrations",
       "Custom WordPress themes and PHP plugins",
       "E-commerce storefronts and lead funnels",
       "Technical SEO, schema markup, and analytics",

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { BOOKING_URL, PRIMARY_CTA_LABEL } from "@/data/portfolioData";
@@ -51,7 +50,9 @@ export default function Hero() {
             transition={{ duration: 0.65, ease: EASE }}
             className="text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]"
           >
-            GHL Automations &amp; Full-Stack Web Builds That Convert
+            Python Engineer, Software Developer
+            <br />
+            &amp; GHL Automation Specialist
           </motion.h1>
 
           <motion.p
@@ -60,9 +61,9 @@ export default function Hero() {
             transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
             className="mt-6 max-w-[46ch] text-pretty text-base leading-relaxed text-ink-secondary sm:text-lg"
           >
-            GoHighLevel speed-to-lead workflows, Python and n8n AI automations,
-            and fast Next.js and WordPress sites for agencies and service
-            businesses.
+            Custom Python APIs and automation scripts, GoHighLevel
+            speed-to-lead workflows, n8n AI agents, and fast Next.js and
+            WordPress builds.
           </motion.p>
 
           <motion.div
@@ -108,19 +109,20 @@ export default function Hero() {
                 {reduceMotion ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src="/n8n/GHL - Speed to Lead.png"
-                    alt="GoHighLevel speed-to-lead quiz-to-booking workflow"
+                    src="/videos/services-ad-poster.jpg"
+                    alt="Franz Lyster services overview - GHL, Python, n8n AI and full-stack web builds"
                     className="h-full w-full object-cover object-top brightness-90"
                   />
                 ) : (
                   <video
                     ref={attachVideo}
-                    src="/n8n/GHL - Speed to Lead.mp4"
-                    poster="/n8n/GHL - Speed to Lead.png"
-                    aria-label="GoHighLevel speed-to-lead quiz to booking workflow narrated demo"
+                    src="/videos/services-ad.mp4"
+                    poster="/videos/services-ad-poster.jpg"
+                    aria-label="Narrated services overview - GoHighLevel, Python, n8n AI, and Next.js and WordPress builds"
                     autoPlay
                     loop
                     muted={!soundOn}
+                    controls={soundOn}
                     playsInline
                     className="h-full w-full object-cover"
                   />
@@ -130,10 +132,10 @@ export default function Hero() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-ink">
-                    GHL Speed-to-Lead: Quiz to Booking
+                    Franz Lyster - Services Overview
                   </p>
                   <p className="mt-0.5 text-xs text-ink-muted">
-                    First SMS sent in under 1 second via Conversation AI
+                    GHL, Python, n8n AI &amp; web builds in a 49-second film
                   </p>
                 </div>
 
@@ -166,13 +168,17 @@ export default function Hero() {
                       )}
                     </button>
                   )}
-                  <Link
-                    href="/automations/ghl-speed-to-lead"
+                  <a
+                    href="#services"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToHash("#services");
+                    }}
                     className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-ink"
                   >
-                    Case study
+                    See services
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
